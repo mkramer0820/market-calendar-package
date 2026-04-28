@@ -126,10 +126,10 @@ class MarketBusinessDayCalculator:
 
     def _convert_to_date(self, date_input):
         """Convert various date input types to datetime.date object."""
-        if isinstance(date_input, datetime.date):
-            return date_input
-        elif isinstance(date_input, datetime.datetime):
+        if isinstance(date_input, datetime.datetime):
             return date_input.date()
+        elif isinstance(date_input, datetime.date):
+            return date_input
         elif isinstance(date_input, str):
             # Try different string formats
             if len(date_input) == 8 and date_input.isdigit():  # YYYYMMDD format
@@ -298,10 +298,8 @@ class MarketBusinessDayCalculator:
         else:
             raise ValueError(f"Unknown market type: {self.market_type}")
 
-        # Store result for chaining and return sorted list
-        result = sorted(list(holidays))
-        self._last_result = result
-        return self
+        # Return sorted list directly
+        return sorted(list(holidays))
 
     @convert_date_inputs('date')
     def get_previous_business_day(self, date=None):
@@ -503,9 +501,7 @@ class MarketBusinessDayCalculator:
     def holidays_for_year(self, year):
         """Return the market holidays for a specified year."""
         holidays = self._get_bond_market_holidays(year) if self.market_type == 'bond' else self._get_equity_market_holidays(year)
-        result = sorted(list(holidays))
-        self._last_result = result
-        return self
+        return sorted(list(holidays))
 
     @convert_date_inputs('date')
     def is_market_holiday(self, date):
